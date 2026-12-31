@@ -21,6 +21,7 @@
 #pragma once
 
 #include <exception>
+#include <string>
 
 class CS2ConnectorException final : public std::exception {
 
