@@ -23,7 +23,6 @@
 #include <map>
 #include <string>
 #include <memory>
-#include <mutex>
 
 struct Locomotive {
     std::string name;
@@ -38,19 +37,18 @@ public:
     void clear();
 
     [[nodiscard]]
-    std::uint32_t getFunction(std::uint32_t localId, std::uint32_t functionId);
+    std::uint32_t getFunction(std::uint32_t localId, std::uint32_t functionId) const;
 
     [[nodiscard]]
-    LocomotivePtr getFunctions(std::uint32_t localId);
+    LocomotivePtr getFunctions(std::uint32_t localId) const;
 
     [[nodiscard]]
-    std::string getName(std::uint32_t localId);
+    std::string getName(std::uint32_t localId) const;
 
     void addLocomotive(std::uint32_t localId, LocomotivePtr locomotive);
 
 private:
     std::map<std::uint32_t, LocomotivePtr> locomotives;
-    std::mutex m;
 };
 
 using LocomotiveFunctionsPtr = std::shared_ptr<LocomotiveFunctions>;

@@ -23,6 +23,7 @@
 #include <iomanip>
 #include <cstring>
 #include <stdexcept>
+#include <format>
 #include <arpa/inet.h>
 // ReSharper disable once CppUnusedIncludeDirective
 #include <cstdint>
