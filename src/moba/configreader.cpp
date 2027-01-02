@@ -22,10 +22,7 @@
 
 #include "configdatacompressor.h"
 #include "configexception.h"
-
-#if __has_include(<format>)
 #include <format>
-#endif
 
 void ConfigReader::addHandler(const ConfigReaderHandlerPtr& handler) {
     handlers[handler->getName()] = handler;
@@ -71,14 +68,7 @@ ConfigReader::HandlerReturn ConfigReader::handleCanCommand(const CS2CanCommand &
             return HANDLED_MORE_TO_COME;
 
         default:
-// FIXME make this possible
-#ifdef __cpp_lib_format
-            throw ConfigException{
-                std::format("invalid data length <{}> given", cmd.len)
-            };
-#else
-            throw ConfigReaderException{"invalid data length given"};
-#endif
+            throw ConfigException{std::format("invalid data length <{}> given", cmd.len)};
     }
 }
 

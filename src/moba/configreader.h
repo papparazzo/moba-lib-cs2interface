@@ -24,7 +24,6 @@
 #include "configreaderhandlerinterface.h"
 #include "cs2cancommand.h"
 #include <string>
-#include <vector>
 #include <map>
 
 #include "configdatacompressor.h"
